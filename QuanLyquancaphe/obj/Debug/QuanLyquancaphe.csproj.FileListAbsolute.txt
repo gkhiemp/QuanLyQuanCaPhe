@@ -1,0 +1,10 @@
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\bin\Debug\QuanLyquancaphe.exe.config
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\bin\Debug\QuanLyquancaphe.exe
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\bin\Debug\QuanLyquancaphe.pdb
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.csproj.AssemblyReference.cache
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.Properties.Resources.resources
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.csproj.GenerateResource.cache
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.exe
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.pdb
+C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.Form1.resources
