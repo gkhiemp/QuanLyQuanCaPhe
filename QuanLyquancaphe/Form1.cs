@@ -33,13 +33,14 @@ namespace QuanLyquancaphe
             {
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
-                string query = "SELECT MaDanhMuc, TenDanhMuc FROM DanhMuc"; // ← thêm MaDanhMuc
+                string query = @"SELECT CategoryID, CategoryName 
+                                 FROM DanhMuc"; // ← thêm CategoryID
                 SqlDataAdapter da = new SqlDataAdapter(query, con);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 cboDanhMuc.DataSource = dt;
-                cboDanhMuc.DisplayMember = "TenDanhMuc";
-                cboDanhMuc.ValueMember = "MaDanhMuc"; // ← thêm dòng này
+                cboDanhMuc.DisplayMember = "CategoryName";
+                cboDanhMuc.ValueMember = "CategoryID"; // ← thêm dòng này
                 cboDanhMuc.SelectedIndex = -1;
                 con.Close();
             }
@@ -58,16 +59,16 @@ namespace QuanLyquancaphe
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
 
-                string query = @"SELECT m.MaMon, m.TenMon, m.GiaBan, d.TenDanhMuc, m.TrangThai 
-                        FROM Mon m 
-                        JOIN DanhMuc d ON m.MaDanhMuc = d.MaDanhMuc";
+                string query = @"SELECT mn.MenuItemID, mn.ItemName, mn.UnitPrice, d.CategoryName, mn.ItemStatus 
+                        FROM Menu mn 
+                        JOIN DanhMuc d ON mn.CategoryID = d.CategoryID";
 
                 if (locDanhMuc != "Tất cả")
-                    query += " WHERE d.TenDanhMuc = N'" + locDanhMuc + "'";
+                    query += " WHERE d.CategoryName = N'" + locDanhMuc + "'";
 
                 if (!string.IsNullOrEmpty(txtTimKiem.Text.Trim()))
                     query += (locDanhMuc != "Tất cả" ? " AND" : " WHERE") +
-                             " m.TenMon LIKE N'%" + txtTimKiem.Text.Trim() + "%'";
+                             " mn.ItemName LIKE N'%" + txtTimKiem.Text.Trim() + "%'";
 
                 SqlDataAdapter da = new SqlDataAdapter(query, con);
                 DataTable dt = new DataTable();
@@ -81,28 +82,28 @@ namespace QuanLyquancaphe
                     card.Size = new Size(pnlDanhSach.Width - 20, 60);
                     card.Location = new Point(5, y);
                     card.BorderStyle = BorderStyle.FixedSingle;
-                    card.Tag = row["MaMon"];
+                    card.Tag = row["MenuItemID"];
                     card.Cursor = Cursors.Hand;
 
                     Label lblTen = new Label();
-                    lblTen.Text = row["TenMon"].ToString();
+                    lblTen.Text = row["ItemName"].ToString();
                     lblTen.Location = new Point(5, 5);
                     lblTen.AutoSize = true;
                     lblTen.Font = new Font("Arial", 10, FontStyle.Bold);
-                    lblTen.Tag = row["MaMon"];
+                    lblTen.Tag = row["MenuItemID"];
 
                     Label lblDanhMuc = new Label();
-                    lblDanhMuc.Text = row["TenDanhMuc"].ToString();
+                    lblDanhMuc.Text = row["CategoryName"].ToString();
                     lblDanhMuc.Location = new Point(5, 30);
                     lblDanhMuc.AutoSize = true;
                     lblDanhMuc.ForeColor = Color.Gray;
-                    lblDanhMuc.Tag = row["MaMon"];
+                    lblDanhMuc.Tag = row["MenuItemID"];
 
                     Label lblGia = new Label();
-                    lblGia.Text = string.Format("{0:N0}đ", row["GiaBan"]);
+                    lblGia.Text = string.Format("{0:N0}đ", row["UnitPrice"]);
                     lblGia.Location = new Point(pnlDanhSach.Width - 100, 20);
                     lblGia.AutoSize = true;
-                    lblGia.Tag = row["MaMon"];
+                    lblGia.Tag = row["MenuItemID"];
 
                     card.Controls.Add(lblTen);
                     card.Controls.Add(lblDanhMuc);
@@ -132,15 +133,15 @@ namespace QuanLyquancaphe
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
 
-                string q1 = "SELECT COUNT(*) FROM Mon WHERE TrangThai = N'Còn bán'";
+                string q1 = "SELECT COUNT(*) FROM Menu WHERE ItemStatus = N'Còn bán'";
                 SqlCommand cmd1 = new SqlCommand(q1, con);
                 lblConBan.Text = cmd1.ExecuteScalar().ToString();
 
-                string q2 = "SELECT COUNT(*) FROM Mon WHERE TrangThai = N'Hết hàng'";
+                string q2 = "SELECT COUNT(*) FROM Menu WHERE ItemStatus = N'Hết hàng'";
                 SqlCommand cmd2 = new SqlCommand(q2, con);
                 lblHetHang.Text = cmd2.ExecuteScalar().ToString();
 
-                string q3 = "SELECT COUNT(*) FROM Mon";
+                string q3 = "SELECT COUNT(*) FROM Menu";
                 SqlCommand cmd3 = new SqlCommand(q3, con);
                 lblTongCong.Text = "Tổng cộng: " + cmd3.ExecuteScalar().ToString();
 
@@ -171,21 +172,21 @@ namespace QuanLyquancaphe
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
 
-                string query = @"SELECT m.TenMon, m.GiaBan, m.MoTa, m.TrangThai, 
-                                d.TenDanhMuc
-                         FROM Mon m 
-                         JOIN DanhMuc d ON m.MaDanhMuc = d.MaDanhMuc
-                         WHERE m.MaMon = " + maMon;
+                string query = @"SELECT mn.ItemName, mn.UnitPrice, mn.ItemDescription, mn.ItemStatus, 
+                                d.CategoryName
+                         FROM Menu mn 
+                         JOIN DanhMuc d ON mn.CategoryID = d.CategoryID
+                         WHERE mn.MenuItemID = " + maMon;
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 SqlDataReader dr = cmd.ExecuteReader();
 
                 if (dr.Read())
                 {
-                    txtTenMon.Text = dr["TenMon"].ToString();
-                    txtGiaBan.Text = dr["GiaBan"].ToString();
-                    txtMoTa.Text = dr["MoTa"].ToString();
-                    cboDanhMuc.Text = dr["TenDanhMuc"].ToString();
+                    txtTenMon.Text = dr["ItemName"].ToString();
+                    txtGiaBan.Text = dr["UnitPrice"].ToString();
+                    txtMoTa.Text = dr["ItemDescription"].ToString();
+                    cboDanhMuc.Text = dr["CategoryName"].ToString();
                 }
 
                 dr.Close();
@@ -276,7 +277,7 @@ namespace QuanLyquancaphe
             {
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
-                string query = @"INSERT INTO Mon (TenMon, GiaBan, MaDanhMuc, MoTa, TrangThai) 
+                string query = @"INSERT INTO Menu (ItemName, UnitPrice, CategoryID, ItemDescription, ItemStatus) 
                         VALUES (@ten, @gia, @dm, @mota, N'Còn bán')";
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@ten", txtTenMon.Text.Trim());
@@ -312,7 +313,7 @@ namespace QuanLyquancaphe
                 {
                     SqlConnection con = DatabaseHelper.GetConnection();
                     con.Open();
-                    string query = "DELETE FROM Mon WHERE MaMon = @ma";
+                    string query = "DELETE FROM Menu WHERE MenuItemID = @ma";
                     SqlCommand cmd = new SqlCommand(query, con);
                     cmd.Parameters.AddWithValue("@ma", maMonDangChon);
                     cmd.ExecuteNonQuery();
@@ -394,7 +395,7 @@ namespace QuanLyquancaphe
             {
                 SqlConnection con = DatabaseHelper.GetConnection();
                 con.Open();
-                string query = "UPDATE Mon SET TrangThai = @tt WHERE MaMon = @ma";
+                string query = "UPDATE Menu SET ItemStatus = @tt WHERE MenuItemID = @ma";
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@tt", trangThai);
                 cmd.Parameters.AddWithValue("@ma", maMonDangChon);

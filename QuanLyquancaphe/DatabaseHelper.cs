@@ -3,7 +3,7 @@
 public class DatabaseHelper
 {
     private static string connectionString =
-        @"Server=(localdb)\MSSQLLocalDB;Database=QuanLyMon;Integrated Security=True;";
+        @"Data Source=MSI\SQLEXPRESS;Initial Catalog=""Coffee Management"";Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
 
     public static SqlConnection GetConnection()
     {

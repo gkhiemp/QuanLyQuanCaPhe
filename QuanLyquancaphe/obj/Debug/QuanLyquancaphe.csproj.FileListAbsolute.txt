@@ -8,3 +8,13 @@ C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquan
 C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.exe
 C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.pdb
 C:\Users\ADMIN\source\repos\QuanLyquancaphe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.Form1.resources
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\bin\Debug\QuanLyquancaphe.exe.config
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\bin\Debug\QuanLyquancaphe.exe
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\bin\Debug\QuanLyquancaphe.pdb
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.csproj.AssemblyReference.cache
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.Form1.resources
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.Properties.Resources.resources
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.csproj.GenerateResource.cache
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.csproj.CoreCompileInputs.cache
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.exe
+C:\Users\Pham Hoang Bach\Desktop\menu\QuanLyQuanCaPhe\QuanLyquancaphe\obj\Debug\QuanLyquancaphe.pdb
